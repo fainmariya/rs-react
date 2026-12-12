@@ -19,3 +19,9 @@ export interface WeatherResponse {
     weather_code: number;
   };
 }
+export type Status = 'idle' | 'loading' | 'success' | 'error';
+export type Units = 'metric' | 'imperial';
+export interface SearchRequest {
+  city: string;
+  units: Units;
+}

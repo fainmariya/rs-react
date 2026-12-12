@@ -26,3 +26,38 @@
 - **TODO:** Connect API requests to React state
   and useEffect, implement loading and error states,
   and display weather results.
+
+## 2026-12-12 — Effect cleanup strategy
+
+- **Did:** Planned the cleanup strategy for API requests.
+- **Options considered:** AbortController and Ignore Flag.
+- **Decision & justification:** Chose AbortController
+  because continuing unnecessary requests wastes resources.
+- **Concepts explained:** Race conditions, effect cleanup,
+  AbortController, AbortSignal.
+- **TODO:** Implement request cancellation.
+
+## 2026-12-12 — Weather API Integration
+
+- **Did:** Implemented weather search, loading and error
+  states, request cancellation, temperature conversion
+  and repeated city search.
+- **Options considered:** String or object for search state.
+- **Decision & justification:** Used a SearchRequest object
+  to store the city and selected units together and allow
+  repeated searches.
+- **Concepts explained:** useEffect, AbortController,
+  cleanup, conditional rendering, type narrowing,
+  data normalization.
+- **TODO:** Implement saved locations.
+
+## 2026-12-12 — Custom Hook Architecture
+
+- **Did:** Planned the useWeatherSearch custom hook.
+- **Options considered:** API logic only or API logic
+  together with form state.
+- **Decision & justification:** Chose option A because
+  managing the form and fetching weather data are separate
+  responsibilities.
+- **Concepts explained:** Custom Hooks, separation of concerns.
+- **TODO:** Extract weather search logic into a custom hook.

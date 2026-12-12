@@ -4,11 +4,17 @@ export type SearchBarProps = {
   setCity: (value: string) => void;
   units: Units;
   setUnits: (value: Units) => void;
+  onSearch: () => void;
 };
 
-export function SearchBar({ city, setCity, units, setUnits }: SearchBarProps) {
+export function SearchBar({ city, setCity, units, setUnits, onSearch }: SearchBarProps) {
   return (
-    <form onSubmit={(event) => event.preventDefault()}>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSearch();
+      }}
+    >
       <input
         type="text"
         placeholder="Enter city"
@@ -19,7 +25,9 @@ export function SearchBar({ city, setCity, units, setUnits }: SearchBarProps) {
         <option value="metric">°C</option>
         <option value="imperial">°F</option>
       </select>
-      <button type="submit">Search</button>
+      <button type="submit" disabled={city.trim() === ''}>
+        Search
+      </button>
     </form>
   );
 }
