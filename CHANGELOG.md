@@ -94,3 +94,49 @@
 - **Verified:** Saved locations persist after page reload.
   Removed locations remain deleted.
 - **TODO:** Error Boundary, tests, styling and deployment.
+
+## 2026-12-13 — Error Boundary
+
+- **Did:** Implemented a class-based Error Boundary,
+  fallback UI, error logging and a test-error button.
+- **Concepts explained:** Class components, lifecycle
+  methods, render errors, getDerivedStateFromError,
+  componentDidCatch.
+- **TODO:** Unit tests, coverage, styling and deployment.
+
+## 2026-12-13 — Testing and Coverage
+
+- **Did:** Added 59 tests across 10 test files,
+  covering components, custom hooks, API services,
+  temperature conversion and Error Boundary.
+- **Concepts explained:** Unit testing, mocking,
+  renderHook, act, waitFor, assertions,
+  request cancellation and test coverage.
+- **Results:**
+  - Statements: 92%
+  - Branches: 79.72%
+  - Functions: 95.83%
+  - Lines: 94.32%
+- **TODO:** Styling, deployment and Pull Request.
+
+## 2026-12-13 — Responsive UI and Styling
+
+- **Did:** Created a responsive Weather Dashboard
+  using custom CSS and a pastel color palette.
+- **Implemented:**
+  - Styled search form and units selector.
+  - Weather card with prominent temperature display.
+  - Saved location cards with alternating colors.
+  - Button hover, focus and disabled states.
+  - Responsive layout for mobile devices.
+- **Concepts explained:** CSS custom properties,
+  Flexbox, CSS Grid, media queries and responsive design.
+- **Verified:** Production build successful.
+  All 59 tests passed.
+- **Coverage:**
+  - Statements: 92%
+  - Branches: 79.72%
+  - Functions: 95.83%
+  - Lines: 94.32%
+- **TODO:** Verify CI, deploy the application,
+  create a Pull Request and submit the task.

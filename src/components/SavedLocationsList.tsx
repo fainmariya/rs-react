@@ -12,19 +12,20 @@ export function SavedLocationsList({
   onRefresh,
 }: SavedLocationsListProps) {
   return (
-    <section>
+    <section className="saved-section">
       <h2>My favorite places</h2>
-      <ul>
+      <ul className="saved-list">
         {savedLocations.map((location) => (
-          <li key={location.id}>
+          <li className="saved-card" key={location.id}>
             {location.name}
             {location.status === 'loading' && <p>Loading weather...</p>}
             {location.status === 'error' && <p role="alert">{location.error}</p>}
             {location.weather && <p>{formatTemperature(location.weather.tempC, location.units)}</p>}
-            <button type="button" onClick={() => onRemove(location.id)}>
+            <button className="delete-button" type="button" onClick={() => onRemove(location.id)}>
               Delete
             </button>
             <button
+              className="refresh-button"
               type="button"
               disabled={location.status === 'loading'}
               onClick={() => onRefresh(location.id)}

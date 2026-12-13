@@ -13,6 +13,7 @@ import type { Units, SearchRequest, SavedLocation } from './types/weather';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { SavedLocationsList } from './components/SavedLocationsList';
 import { useSavedLocations } from './hooks/useSavedLocations';
+import { ErrorTrigger } from './components/ErrorTrigger';
 
 export function App() {
   const [city, setCity] = useState<string>('');
@@ -69,6 +70,7 @@ export function App() {
         onRemove={handleRemoveLocation}
         onRefresh={handleRefreshLocation}
       />
+      <ErrorTrigger />
     </main>
   );
 }

@@ -23,10 +23,10 @@ export function WeatherCard({
   }
 
   return (
-    <section>
-      <h3>{foundCity.name}</h3>
-      <p>{formatTemperature(weather.tempC, units)}</p>
-      <button type="button" onClick={onSave}>
+    <section className="weather-card">
+      <h3 className="weather-city">{foundCity.name}</h3>
+      <p className="weather-temperature">{formatTemperature(weather.tempC, units)}</p>
+      <button className="save-button" type="button" onClick={onSave}>
         Save this place
       </button>
     </section>

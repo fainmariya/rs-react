@@ -84,7 +84,7 @@ export function useSavedLocations() {
       };
       void refreshWeather();
     });
-  }, [savedLocations]);
+  }, [savedLocations, setSavedLocations]);
   useEffect(() => {
     const requests = activeRequests.current;
 
