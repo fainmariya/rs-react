@@ -1,5 +1,14 @@
 import type { City, Weather, Status } from '../types/weather';
-export function WeatherCard({ weather, foundCity, status, error, units }: WeatherCardProps) {
+import { formatTemperature } from '../utils/temperature';
+
+export function WeatherCard({
+  weather,
+  foundCity,
+  status,
+  error,
+  units,
+  onSave,
+}: WeatherCardProps) {
   if (status === 'idle') {
     return <p>Enter a city to discover the weather</p>;
   }
@@ -12,15 +21,14 @@ export function WeatherCard({ weather, foundCity, status, error, units }: Weathe
   if (!weather || !foundCity) {
     return null;
   }
-  const temperature = units === 'metric' ? weather.tempC : (weather.tempC * 9) / 5 + 32;
-  const temperatureSymbol = units === 'metric' ? '°C' : '°F';
+
   return (
     <section>
       <h3>{foundCity.name}</h3>
-      <p>
-        {temperature.toFixed(1)}
-        {temperatureSymbol}
-      </p>
+      <p>{formatTemperature(weather.tempC, units)}</p>
+      <button type="button" onClick={onSave}>
+        Save this place
+      </button>
     </section>
   );
 }
@@ -30,4 +38,5 @@ export interface WeatherCardProps {
   status: Status;
   error: string;
   units: 'metric' | 'imperial';
+  onSave: () => void;
 }

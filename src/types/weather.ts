@@ -25,3 +25,13 @@ export interface SearchRequest {
   city: string;
   units: Units;
 }
+export interface SavedLocation {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: Units;
+  weather?: Weather;
+  status: Status;
+  error?: string;
+}

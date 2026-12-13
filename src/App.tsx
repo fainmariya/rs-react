@@ -9,14 +9,18 @@
 import { useState } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
-import type { Units, SearchRequest } from './types/weather';
+import type { Units, SearchRequest, SavedLocation } from './types/weather';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { SavedLocationsList } from './components/SavedLocationsList';
+import { useSavedLocations } from './hooks/useSavedLocations';
 
 export function App() {
   const [city, setCity] = useState<string>('');
   const [units, setUnits] = useState<Units>('metric');
   const [searchRequest, setSearchRequest] = useState<SearchRequest | null>(null);
   const { weather, foundCity, status, error } = useWeatherSearch(searchRequest);
+  const { savedLocations, addLocation, handleRemoveLocation, handleRefreshLocation } =
+    useSavedLocations();
 
   const handleSearch = () => {
     if (city.trim() !== '') {
@@ -25,6 +29,21 @@ export function App() {
         units,
       });
     }
+  };
+  const handleSaveLocation = () => {
+    if (!foundCity || !weather || !searchRequest || status !== 'success') {
+      return;
+    }
+    const newLocation: SavedLocation = {
+      id: String(foundCity.id),
+      name: foundCity.name,
+      latitude: foundCity.latitude,
+      longitude: foundCity.longitude,
+      units: searchRequest.units,
+      weather,
+      status: 'success',
+    };
+    addLocation(newLocation);
   };
 
   return (
@@ -43,6 +62,12 @@ export function App() {
         status={status}
         error={error}
         units={searchRequest?.units ?? 'metric'}
+        onSave={handleSaveLocation}
+      />
+      <SavedLocationsList
+        savedLocations={savedLocations}
+        onRemove={handleRemoveLocation}
+        onRefresh={handleRefreshLocation}
       />
     </main>
   );

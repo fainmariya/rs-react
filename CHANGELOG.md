@@ -61,3 +61,36 @@
   responsibilities.
 - **Concepts explained:** Custom Hooks, separation of concerns.
 - **TODO:** Extract weather search logic into a custom hook.
+
+## 2026-12-12 — Saved Locations State Management
+
+- **Did:** Defined the SavedLocation interface.
+- **Options considered:** useState and useReducer.
+- **Decision & justification:** Chose useState because
+  the number of operations is small, and the upcoming
+  useLocalStorage integration does not require a more
+  complex architecture.
+- **Concepts explained:** State management, useState,
+  useReducer.
+- **TODO:** Implement adding, removing and refreshing
+  saved locations.
+
+## 2026-12-13 — Saved Locations and Request Lifecycle
+
+- **Did:** Implemented adding, removing and refreshing
+  saved locations, duplicate prevention, temperature
+  formatting and per-location request cancellation.
+- **Concepts explained:** useRef, Map, immutability,
+  filter, map, some, try/catch/finally, effect cleanup.
+- **TODO:** Implement useLocalStorage, Error Boundary,
+  unit tests and styling.
+
+  ## 2026-12-13 — Local Storage Persistence
+
+- **Did:** Implemented a reusable useLocalStorage hook
+  and integrated it with saved locations.
+- **Concepts explained:** Generics, lazy initialization,
+  JSON serialization, tuple types, localStorage.
+- **Verified:** Saved locations persist after page reload.
+  Removed locations remain deleted.
+- **TODO:** Error Boundary, tests, styling and deployment.
